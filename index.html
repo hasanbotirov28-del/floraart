@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<html lang="uz" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>FloraArt — Suniy Gullar Portfolio</title>
+<meta name="description" content="FloraArt — hashamatli suniy gullar. To'y, uy bezagi, korporativ va sovg'a uchun nafis gul kompozitsiyalari.">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{--pink:#F4A7B9;--gold:#D4AF37;--white:#FAFAFA;--black:#1A1A1A;--bg:var(--white);--text:var(--black);--card-bg:#fff;--card-shadow:rgba(0,0,0,.08);--hero-overlay:rgba(250,250,250,.85);--nav-bg:rgba(250,250,250,.92)}
+[data-theme="dark"]{--bg:#0f0f0f;--text:#eee;--card-bg:#1a1a1a;--card-shadow:rgba(255,255,255,.05);--hero-overlay:rgba(15,15,15,.85);--nav-bg:rgba(15,15,15,.92)}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',sans-serif;background:var(--bg);color:var(--text);overflow-x:hidden;transition:background .4s,color .4s}
+h1,h2,h3{font-family:'Playfair Display',serif}
+a{text-decoration:none;color:inherit}
+
+/* NAV */
+.nav{position:fixed;top:0;width:100%;padding:18px 5%;display:flex;justify-content:space-between;align-items:center;z-index:100;backdrop-filter:blur(12px);background:var(--nav-bg);transition:all .3s}
+.nav.scrolled{padding:12px 5%;box-shadow:0 2px 20px var(--card-shadow)}
+.nav-logo{font-family:'Playfair Display',serif;font-size:1.6rem;color:var(--gold);font-weight:700}
+.nav-links{display:flex;gap:28px;align-items:center}
+.nav-links a{font-size:.88rem;font-weight:500;position:relative;letter-spacing:.5px;transition:color .3s}
+.nav-links a::after{content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;background:var(--gold);transition:width .3s}
+.nav-links a:hover::after{width:100%}
+.theme-toggle{background:none;border:2px solid var(--gold);border-radius:50%;width:38px;height:38px;cursor:pointer;font-size:1.1rem;display:flex;align-items:center;justify-content:center;transition:all .3s;color:var(--gold)}
+.theme-toggle:hover{background:var(--gold);color:#fff}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;background:none;border:none;padding:5px}
+.hamburger span{width:24px;height:2px;background:var(--text);transition:all .3s}
+
+/* HERO */
+.hero{min-height:100vh;display:flex;align-items:center;justify-content:center;text-align:center;position:relative;overflow:hidden;background:var(--hero-overlay)}
+.hero-bg{position:absolute;inset:0;background:linear-gradient(135deg,rgba(244,167,185,.15),rgba(212,175,55,.1));z-index:0}
+.hero-content{position:relative;z-index:2;padding:20px}
+.hero h1{font-size:clamp(2.5rem,7vw,5.5rem);line-height:1.1;margin-bottom:16px;background:linear-gradient(135deg,var(--gold),var(--pink));-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+.hero p{font-size:clamp(1rem,2vw,1.3rem);max-width:550px;margin:0 auto 36px;opacity:.8;font-weight:300;line-height:1.6}
+.cta-btn{display:inline-block;padding:16px 48px;background:linear-gradient(135deg,var(--gold),var(--pink));color:#fff;border:none;border-radius:50px;font-size:1rem;font-weight:600;cursor:pointer;position:relative;overflow:hidden;transition:transform .3s,box-shadow .3s;letter-spacing:.5px}
+.cta-btn:hover{transform:translateY(-3px);box-shadow:0 12px 35px rgba(212,175,55,.35)}
+.cta-btn::before{content:'';position:absolute;top:50%;left:50%;width:0;height:0;background:rgba(255,255,255,.2);border-radius:50%;transform:translate(-50%,-50%);transition:width .6s,height .6s}
+.cta-btn:hover::before{width:300px;height:300px}
+
+/* PETALS */
+.petal{position:absolute;width:20px;height:20px;background:var(--pink);border-radius:50% 0 50% 50%;opacity:.6;animation:fall linear infinite;z-index:1;will-change:transform}
+@keyframes fall{0%{transform:translateY(-10vh) rotate(0deg) translateX(0);opacity:.7}100%{transform:translateY(110vh) rotate(720deg) translateX(80px);opacity:0}}
+
+/* FLOATING FLOWERS */
+.float-flower{position:absolute;font-size:2rem;opacity:.3;animation:floatUp linear infinite;will-change:transform;z-index:1}
+@keyframes floatUp{0%{transform:translateY(100vh) rotate(0deg);opacity:.4}100%{transform:translateY(-20vh) rotate(360deg);opacity:0}}
+
+/* SECTIONS */
+section{padding:100px 5%;position:relative}
+.section-title{text-align:center;margin-bottom:60px}
+.section-title h2{font-size:clamp(1.8rem,4vw,3rem);margin-bottom:12px}
+.section-title .line{width:60px;height:3px;background:linear-gradient(90deg,var(--gold),var(--pink));margin:0 auto;border-radius:2px}
+.reveal{opacity:0;transform:translateY(50px);transition:all .8s cubic-bezier(.25,.46,.45,.94)}
+.reveal.active{opacity:1;transform:translateY(0)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center;max-width:1100px;margin:0 auto}
+.about-img{width:100%;aspect-ratio:4/5;background:linear-gradient(135deg,var(--pink),var(--gold));border-radius:20px;position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:6rem}
+.about-text h3{font-size:1.6rem;margin-bottom:16px;color:var(--gold)}
+.about-text p{line-height:1.8;opacity:.85;margin-bottom:16px;font-weight:300}
+.features{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:24px}
+.feature{padding:16px;background:var(--card-bg);border-radius:12px;box-shadow:0 2px 15px var(--card-shadow);text-align:center;transition:transform .3s}
+.feature:hover{transform:translateY(-5px)}
+.feature .icon{font-size:1.8rem;margin-bottom:8px}
+.feature span{font-size:.85rem;font-weight:500}
+
+/* GALLERY */
+.gallery-filters{display:flex;justify-content:center;gap:12px;margin-bottom:40px;flex-wrap:wrap}
+.filter-btn{padding:10px 24px;border:2px solid var(--gold);background:transparent;color:var(--text);border-radius:50px;cursor:pointer;font-size:.85rem;font-weight:500;transition:all .3s}
+.filter-btn.active,.filter-btn:hover{background:var(--gold);color:#fff}
+.gallery-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;max-width:1200px;margin:0 auto}
+.gallery-card{perspective:1000px;height:350px;cursor:pointer}
+.card-inner{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.4,0,.2,1);transform-style:preserve-3d;will-change:transform}
+.gallery-card:hover .card-inner{transform:rotateY(360deg)}
+.card-front,.card-back{position:absolute;inset:0;border-radius:16px;backface-visibility:hidden;overflow:hidden}
+.card-front{display:flex;align-items:center;justify-content:center;font-size:4rem;background:linear-gradient(135deg,var(--pink),var(--gold))}
+.card-front .overlay{position:absolute;bottom:0;left:0;right:0;padding:20px;background:linear-gradient(transparent,rgba(0,0,0,.6));color:#fff}
+.card-front .overlay h3{font-size:1.1rem}
+.card-front .overlay p{font-size:.8rem;opacity:.8}
+.card-back{display:flex;align-items:center;justify-content:center;background:var(--card-bg);border:2px solid var(--gold);transform:rotateY(180deg)}
+.card-back p{padding:24px;text-align:center;font-size:.9rem;line-height:1.6}
+.gallery-card.hidden{display:none}
+
+/* TESTIMONIALS */
+.testimonials-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:30px;max-width:1100px;margin:0 auto}
+.testimonial{background:var(--card-bg);padding:36px;border-radius:20px;box-shadow:0 4px 25px var(--card-shadow);position:relative;transition:transform .3s}
+.testimonial:hover{transform:translateY(-8px)}
+.testimonial::before{content:'\201C';font-family:'Playfair Display',serif;font-size:5rem;color:var(--gold);opacity:.2;position:absolute;top:10px;left:20px}
+.stars{color:var(--gold);margin-bottom:14px;font-size:1.1rem;letter-spacing:2px}
+.testimonial p{font-style:italic;line-height:1.7;margin-bottom:20px;opacity:.85;font-weight:300}
+.testimonial .author{display:flex;align-items:center;gap:12px}
+.testimonial .avatar{width:45px;height:45px;border-radius:50%;background:linear-gradient(135deg,var(--pink),var(--gold));display:flex;align-items:center;justify-content:center;font-size:1.2rem;color:#fff;font-weight:600}
+.testimonial .name{font-weight:600;font-size:.95rem}
+.testimonial .role{font-size:.8rem;opacity:.6}
+
+/* CONTACT */
+.contact-wrap{display:grid;grid-template-columns:1fr 1fr;gap:50px;max-width:1000px;margin:0 auto;align-items:start}
+.contact-info h3{font-size:1.5rem;margin-bottom:12px;color:var(--gold)}
+.contact-info p{line-height:1.7;opacity:.8;margin-bottom:28px;font-weight:300}
+.social-btns{display:flex;flex-direction:column;gap:14px}
+.social-btn{display:flex;align-items:center;gap:12px;padding:14px 24px;border-radius:12px;font-weight:500;color:#fff;transition:transform .3s,box-shadow .3s;font-size:.95rem}
+.social-btn:hover{transform:translateX(8px);box-shadow:0 6px 20px rgba(0,0,0,.15)}
+.social-btn.tg{background:linear-gradient(135deg,#0088cc,#00aaff)}
+.social-btn.ig{background:linear-gradient(135deg,#833AB4,#E1306C,#F77737)}
+.social-btn.wa{background:linear-gradient(135deg,#25D366,#128C7E)}
+.contact-form{display:flex;flex-direction:column;gap:16px}
+.contact-form input,.contact-form textarea{padding:14px 18px;border:2px solid transparent;background:var(--card-bg);border-radius:12px;font-family:'Inter',sans-serif;font-size:.9rem;color:var(--text);transition:border-color .3s;box-shadow:0 2px 10px var(--card-shadow)}
+.contact-form input:focus,.contact-form textarea:focus{outline:none;border-color:var(--gold)}
+.contact-form textarea{height:120px;resize:vertical}
+.submit-btn{padding:14px;background:linear-gradient(135deg,var(--gold),var(--pink));color:#fff;border:none;border-radius:12px;font-size:1rem;font-weight:600;cursor:pointer;transition:transform .3s,box-shadow .3s}
+.submit-btn:hover{transform:translateY(-2px);box-shadow:0 8px 25px rgba(212,175,55,.3)}
+
+/* FOOTER */
+footer{text-align:center;padding:40px 5%;border-top:1px solid var(--card-shadow)}
+footer p{opacity:.6;font-size:.85rem}
+
+/* PARALLAX */
+.parallax-layer{will-change:transform;transition:transform .1s linear}
+
+/* MOBILE */
+@media(max-width:768px){
+.nav-links{position:fixed;top:0;right:-100%;width:70%;height:100vh;background:var(--bg);flex-direction:column;justify-content:center;padding:40px;transition:right .4s;box-shadow:-5px 0 30px rgba(0,0,0,.1)}
+.nav-links.open{right:0}
+.hamburger{display:flex}
+.about-grid,.contact-wrap{grid-template-columns:1fr}
+.features{grid-template-columns:1fr}
+.gallery-grid{grid-template-columns:1fr 1fr}
+}
+@media(max-width:480px){
+.gallery-grid{grid-template-columns:1fr}
+.gallery-filters{gap:8px}
+.filter-btn{padding:8px 16px;font-size:.78rem}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" aria-label="Asosiy navigatsiya">
+<a href="#" class="nav-logo">Flora<span style="color:var(--pink)">Art</span></a>
+<div class="nav-links" id="navLinks">
+<a href="#about">Biz haqimizda</a>
+<a href="#gallery">Galereya</a>
+<a href="#testimonials">Sharhlar</a>
+<a href="#contact">Aloqa</a>
+<button class="theme-toggle" id="themeToggle" aria-label="Mavzuni o'zgartirish">🌙</button>
+</div>
+<button class="hamburger" id="hamburger" aria-label="Menyu"><span></span><span></span><span></span></button>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+<div class="hero-bg parallax-layer" data-speed="0.3"></div>
+<div id="petals"></div>
+<div id="floatingFlowers"></div>
+<div class="hero-content reveal">
+<h1>Gullar San'ati</h1>
+<p>Tabiat go'zalligini abadiy saqlaydigan suniy gul kompozitsiyalari. Har bir gul — bu san'at asari.</p>
+<button class="cta-btn" id="ctaBtn" aria-label="Galereya ko'rish">✿ Galereya Ko'rish</button>
+</div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+<div class="section-title reveal"><h2>Biz Haqimizda</h2><div class="line"></div></div>
+<div class="about-grid">
+<div class="about-img reveal" aria-label="FloraArt ustasi" style="background: url('images/about.png') center/cover no-repeat;"></div>
+<div class="about-text reveal">
+<h3>FloraArt — Gullar San'ati Ustasi</h3>
+<p>Biz 5 yildan ortiq tajribaga ega suniy gul ustalarimiz. Har bir kompozitsiya qo'lda, sevgi va e'tibor bilan yaratiladi. Bizning gullarimiz haqiqiysidan farq qilmaydi.</p>
+<p>Suniy gullarning afzalliklari — ular so'lmaydi, allergiya qildirmaydi, parvarish talab qilmaydi va yillar davomida go'zalligini saqlaydi.</p>
+<div class="features">
+<div class="feature"><div class="icon">🌺</div><span>So'lmaydigan</span></div>
+<div class="feature"><div class="icon">💎</div><span>Premium sifat</span></div>
+<div class="feature"><div class="icon">🎨</div><span>Noyob dizayn</span></div>
+<div class="feature"><div class="icon">🚚</div><span>Yetkazib berish</span></div>
+</div>
+</div>
+</div>
+</section>
+
+<!-- GALLERY -->
+<section id="gallery">
+<div class="section-title reveal"><h2>Galereya</h2><div class="line"></div></div>
+<div class="gallery-filters reveal">
+<button class="filter-btn active" data-filter="all">Barchasi</button>
+<button class="filter-btn" data-filter="wedding">To'y</button>
+<button class="filter-btn" data-filter="home">Uy bezagi</button>
+<button class="filter-btn" data-filter="corporate">Korporativ</button>
+<button class="filter-btn" data-filter="gift">Sovg'a</button>
+</div>
+<div class="gallery-grid" id="galleryGrid"></div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section id="testimonials">
+<div class="section-title reveal"><h2>Mijozlar Sharhlari</h2><div class="line"></div></div>
+<div class="testimonials-grid">
+<div class="testimonial reveal">
+<div class="stars">★★★★★</div>
+<p>To'yimiz uchun buyurtma bergan edik. Mehmonlar haqiqiy gul deb o'ylashdi! Juda chiroyli va sifatli ishlangan.</p>
+<div class="author"><div class="avatar">M</div><div><div class="name">Malika Karimova</div><div class="role">Kelin</div></div></div>
+</div>
+<div class="testimonial reveal">
+<div class="stars">★★★★★</div>
+<p>Ofisimiz uchun korporativ buyurtma berdik. Professional yondashuv va ajoyib natija. Hammaga tavsiya qilaman!</p>
+<div class="author"><div class="avatar">F</div><div><div class="name">Farxod Toshmatov</div><div class="role">Direktor</div></div></div>
+</div>
+<div class="testimonial reveal">
+<div class="stars">★★★★★</div>
+<p>Onamga tug'ilgan kun sovg'asi sifatida buyurtma berdim. Ko'z yoshlari bilan quvondi! Raxmat FloraArt jamoasi!</p>
+<div class="author"><div class="avatar">N</div><div><div class="name">Nilufar Ahmedova</div><div class="role">Doimiy mijoz</div></div></div>
+</div>
+</div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+<div class="section-title reveal"><h2>Bog'lanish</h2><div class="line"></div></div>
+<div class="contact-wrap">
+<div class="contact-info reveal">
+<h3>Biz bilan bog'laning</h3>
+<p>Buyurtma berish yoki savollaringiz bo'lsa, quyidagi ijtimoiy tarmoqlar orqali murojaat qiling.</p>
+<div class="social-btns">
+<a href="https://t.me/floraart" class="social-btn tg" aria-label="Telegram">📨 Telegram — @floraart</a>
+<a href="https://instagram.com/floraart" class="social-btn ig" aria-label="Instagram">📸 Instagram — @floraart</a>
+<a href="https://wa.me/998901234567" class="social-btn wa" aria-label="WhatsApp">📱 WhatsApp — +998 90 123 45 67</a>
+</div>
+</div>
+<form class="contact-form reveal" id="contactForm" aria-label="Aloqa formasi">
+<input type="text" placeholder="Ismingiz" required aria-label="Ism">
+<input type="tel" placeholder="Telefon raqamingiz" required aria-label="Telefon">
+<textarea placeholder="Xabaringiz..." required aria-label="Xabar"></textarea>
+<button type="submit" class="submit-btn">Yuborish ✿</button>
+</form>
+</div>
+</section>
+
+<footer><p>© 2026 FloraArt — Barcha huquqlar himoyalangan. Sevgi bilan yaratilgan 🌸</p></footer>
+
+<script>
+/* === GALLERY DATA === */
+const galleryData=[
+{cat:'wedding',img:'images/gallery_1.png',title:"To'y buketi",desc:"Klassik oq atirgullar to'y buketi",back:"Eng nozik shoyi atirgullardan tayyorlangan abadiy to'y buketi."},
+{cat:'wedding',img:'images/gallery_2.png',title:"Nikoh zali",desc:"Zal bezatish kompozitsiyasi",back:"To'y zalini bezatish uchun maxsus tayyorlangan gul arkalari."},
+{cat:'home',img:'images/gallery_3.png',title:"Stol bezagi",desc:"Uy uchun gul vaza",back:"Kundalik hayotingizga go'zallik qo'shadigan uy kompozitsiyasi."},
+{cat:'home',img:'images/gallery_4.png',title:"Yotoqxona",desc:"Romantik bezak",back:"Yotoqxonangizga nafislik va romantika bag'ishlovchi gul to'plami."},
+{cat:'corporate',img:'images/gallery_5.png',title:"Ofis dizayni",desc:"Korporativ gul bezak",back:"Ofis muhitini yangilaydigan professional gul kompozitsiyalari."},
+{cat:'corporate',img:'images/gallery_6.png',title:"Tadbirlar",desc:"Konferensiya bezatish",back:"Korporativ tadbirlar uchun maxsus tayyorlangan bezak elementlari."},
+{cat:'gift',img:'images/gallery_7.png',title:"Sovg'a qutisi",desc:"Maxsus sovg'a to'plam",back:"Bayramlar uchun tayyorlangan chiroyli sovg'a gul qutilari."},
+{cat:'gift',img:'images/gallery_8.png',title:"Tug'ilgan kun",desc:"Bayram buketi",back:"Tug'ilgan kunga maxsus tayyorlangan rangdor buketlar."}
+];
+const grid=document.getElementById('galleryGrid');
+galleryData.forEach(item=>{
+grid.innerHTML+=`<div class="gallery-card reveal" data-cat="${item.cat}">
+<div class="card-inner"><div class="card-front" style="background: url('${item.img}') center/cover no-repeat;">
+<div class="overlay"><h3>${item.title}</h3><p>${item.desc}</p></div></div>
+<div class="card-back"><p>${item.back}</p></div></div></div>`;
+});
+
+/* === FILTER === */
+document.querySelectorAll('.filter-btn').forEach(btn=>{
+btn.addEventListener('click',()=>{
+document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+const f=btn.dataset.filter;
+document.querySelectorAll('.gallery-card').forEach(card=>{
+card.classList.toggle('hidden',f!=='all'&&card.dataset.cat!==f);
+});
+});
+});
+
+/* === PETALS RAIN === */
+const petalsC=document.getElementById('petals');
+for(let i=0;i<15;i++){
+const p=document.createElement('div');p.classList.add('petal');
+p.style.left=Math.random()*100+'%';
+p.style.animationDuration=(4+Math.random()*6)+'s';
+p.style.animationDelay=Math.random()*6+'s';
+p.style.width=p.style.height=(10+Math.random()*18)+'px';
+p.style.opacity=.2+Math.random()*.4;
+petalsC.appendChild(p);
+}
+
+/* === FLOATING FLOWERS === */
+const flC=document.getElementById('floatingFlowers');
+const flEmojis=['🌸','🌺','🌹','💐','🌷'];
+for(let i=0;i<8;i++){
+const f=document.createElement('div');f.classList.add('float-flower');
+f.textContent=flEmojis[i%flEmojis.length];
+f.style.left=Math.random()*100+'%';
+f.style.fontSize=(1.2+Math.random()*1.5)+'rem';
+f.style.animationDuration=(8+Math.random()*12)+'s';
+f.style.animationDelay=Math.random()*10+'s';
+flC.appendChild(f);
+}
+
+/* === SCROLL REVEAL (Intersection Observer) === */
+const observer=new IntersectionObserver((entries)=>{
+entries.forEach(e=>{if(e.isIntersecting){e.target.classList.add('active');observer.unobserve(e.target);}});
+},{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+
+/* === NAV SCROLL === */
+window.addEventListener('scroll',()=>{
+document.querySelector('.nav').classList.toggle('scrolled',window.scrollY>50);
+});
+
+/* === HAMBURGER === */
+const ham=document.getElementById('hamburger'),navL=document.getElementById('navLinks');
+ham.addEventListener('click',()=>{navL.classList.toggle('open');});
+navL.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>navL.classList.remove('open')));
+
+/* === THEME TOGGLE === */
+const tBtn=document.getElementById('themeToggle');
+tBtn.addEventListener('click',()=>{
+const d=document.documentElement;
+const isDark=d.getAttribute('data-theme')==='dark';
+d.setAttribute('data-theme',isDark?'light':'dark');
+tBtn.textContent=isDark?'🌙':'☀️';
+});
+
+/* === MAGNETIC CURSOR on CTA === */
+const cta=document.getElementById('ctaBtn');
+cta.addEventListener('mousemove',e=>{
+const r=cta.getBoundingClientRect();
+const x=e.clientX-r.left-r.width/2;
+const y=e.clientY-r.top-r.height/2;
+cta.style.transform=`translate(${x*.3}px,${y*.3}px)`;
+});
+cta.addEventListener('mouseleave',()=>{cta.style.transform='translate(0,0)';});
+cta.addEventListener('click',()=>{document.getElementById('gallery').scrollIntoView({behavior:'smooth'});});
+
+/* === PARALLAX === */
+window.addEventListener('scroll',()=>{
+document.querySelectorAll('.parallax-layer').forEach(el=>{
+const speed=parseFloat(el.dataset.speed)||.5;
+el.style.transform=`translateY(${window.scrollY*speed}px)`;
+});
+});
+
+/* === CONTACT FORM === */
+document.getElementById('contactForm').addEventListener('submit',e=>{
+e.preventDefault();
+const btn=e.target.querySelector('.submit-btn');
+btn.textContent='Yuborildi ✓';btn.style.background='#25D366';
+setTimeout(()=>{btn.textContent='Yuborish ✿';btn.style.background='';e.target.reset();},2500);
+});
+</script>
+</body>
+</html>
